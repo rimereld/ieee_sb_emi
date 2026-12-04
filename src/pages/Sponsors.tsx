@@ -10,7 +10,7 @@ import { MotionItem, MotionReveal } from "@/components/MotionReveal"
 // panel and still reads in dark mode.
 const officialSponsors: { name: string; logo?: string; url?: string; since: string; plate?: boolean }[] = [
   { name: "Onivo Imprimerie", logo: "/assets/sponsors/onivo.png", since: "2026–2027" },
-  { name: "Shop4Makers", logo: "/assets/sponsors/shop4makers.png", since: "2026–2027", plate: true },
+  { name: "Shop4Makers", logo: "/assets/sponsors/shop4makers.png", url: "https://shop4makers.com", since: "2026–2027", plate: true },
 ]
 const several = officialSponsors.length > 1
 
@@ -49,7 +49,11 @@ export default function Sponsors() {
         <MotionItem key={s.name}>
           <article className="relative mx-auto flex h-full max-w-3xl flex-col items-center overflow-hidden rounded-2xl border border-primary/25 bg-card p-10 text-center shadow-lg md:p-14">
             <div aria-hidden="true" className="flare-line absolute inset-x-0 top-0" />
-            <div className="flex min-h-[160px] items-center justify-center"><SponsorMark name={s.name} logo={s.logo} plate={s.plate} /></div>
+            <div className="flex min-h-[160px] items-center justify-center">
+              {s.url
+                ? <a href={s.url} target="_blank" rel="noreferrer" aria-label={`Visit ${s.name}`} className="rounded-xl transition-transform hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"><SponsorMark name={s.name} logo={s.logo} plate={s.plate} /></a>
+                : <SponsorMark name={s.name} logo={s.logo} plate={s.plate} />}
+            </div>
             <p className="mx-auto mt-6 max-w-xl leading-7 text-muted-foreground">{s.name} is {several ? "an" : "the"} official sponsor of the IEEE Student Branch at Ecole Mohammadia d’Ingénieurs for the {s.since} season.</p>
             {s.url && <a href={s.url} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 font-display text-sm font-semibold text-primary hover:text-ieee-navy">Visit {s.name} <ArrowRight size={15} /></a>}
           </article>
