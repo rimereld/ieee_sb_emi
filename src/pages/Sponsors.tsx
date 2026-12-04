@@ -6,9 +6,13 @@ import { MotionItem, MotionReveal } from "@/components/MotionReveal"
 
 // Official sponsors. To show a real logo, put the file in public/assets/sponsors/
 // and set `logo` (e.g. "/assets/sponsors/onivo.png"); add `url` for their website.
-const officialSponsors: { name: string; logo?: string; url?: string; since: string }[] = [
+// Set `plate` for a logo with its own white background, so it sits on a white
+// panel and still reads in dark mode.
+const officialSponsors: { name: string; logo?: string; url?: string; since: string; plate?: boolean }[] = [
   { name: "Onivo Imprimerie", logo: "/assets/sponsors/onivo.png", since: "2026–2027" },
+  { name: "Shop4Makers", logo: "/assets/sponsors/shop4makers.png", since: "2026–2027", plate: true },
 ]
+const several = officialSponsors.length > 1
 
 // What a sponsor's support goes into: the branch's four missions for the year.
 const supports = [
@@ -18,7 +22,8 @@ const supports = [
   { title: "Research paper", text: "From literature review to a conference submission." },
 ]
 
-function SponsorMark({ name, logo }: { name: string; logo?: string }) {
+function SponsorMark({ name, logo, plate }: { name: string; logo?: string; plate?: boolean }) {
+  if (logo && plate) return <span className="inline-flex rounded-xl bg-white p-3"><img src={logo} alt={name} className="h-auto max-h-[130px] w-auto max-w-full object-contain" /></span>
   if (logo) return <img src={logo} alt={name} className="h-auto w-full max-w-[440px] object-contain" />
   return <span className="font-display text-5xl font-extrabold uppercase tracking-tight text-ieee-navy md:text-6xl">{name}</span>
 }
@@ -38,17 +43,19 @@ export default function Sponsors() {
 
     {/* Official sponsor */}
     <section className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28"><MotionReveal>
-      <MotionItem><p className="mb-4 text-center font-display text-xs font-bold uppercase tracking-[0.2em] text-ieee-teal">Official sponsor · 2026–2027</p></MotionItem>
+      <MotionItem><p className="mb-4 text-center font-display text-xs font-bold uppercase tracking-[0.2em] text-ieee-teal">{several ? "Official sponsors" : "Official sponsor"} · 2026–2027</p></MotionItem>
+      <div className={several ? "mx-auto grid max-w-5xl gap-6 md:grid-cols-2" : ""}>
       {officialSponsors.map((s) => (
         <MotionItem key={s.name}>
-          <article className="relative mx-auto max-w-3xl overflow-hidden rounded-2xl border border-primary/25 bg-card p-10 text-center shadow-lg md:p-14">
+          <article className="relative mx-auto flex h-full max-w-3xl flex-col items-center overflow-hidden rounded-2xl border border-primary/25 bg-card p-10 text-center shadow-lg md:p-14">
             <div aria-hidden="true" className="flare-line absolute inset-x-0 top-0" />
-            <div className="flex min-h-[120px] items-center justify-center"><SponsorMark name={s.name} logo={s.logo} /></div>
-            <p className="mx-auto mt-6 max-w-xl leading-7 text-muted-foreground">{s.name} is the official sponsor of the IEEE Student Branch at Ecole Mohammadia d’Ingénieurs for the {s.since} season.</p>
+            <div className="flex min-h-[160px] items-center justify-center"><SponsorMark name={s.name} logo={s.logo} plate={s.plate} /></div>
+            <p className="mx-auto mt-6 max-w-xl leading-7 text-muted-foreground">{s.name} is {several ? "an" : "the"} official sponsor of the IEEE Student Branch at Ecole Mohammadia d’Ingénieurs for the {s.since} season.</p>
             {s.url && <a href={s.url} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 font-display text-sm font-semibold text-primary hover:text-ieee-navy">Visit {s.name} <ArrowRight size={15} /></a>}
           </article>
         </MotionItem>
       ))}
+      </div>
     </MotionReveal></section>
 
     {/* What support goes into */}
