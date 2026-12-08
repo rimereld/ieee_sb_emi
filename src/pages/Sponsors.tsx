@@ -1,15 +1,16 @@
-import { ArrowRight, Mail } from "lucide-react"
+import { ArrowRight, Mail, MapPin } from "lucide-react"
 import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { ClubLayout } from "@/components/ClubShell"
 import { MotionItem, MotionReveal } from "@/components/MotionReveal"
 
 // Official sponsors. To show a real logo, put the file in public/assets/sponsors/
-// and set `logo` (e.g. "/assets/sponsors/onivo.png"); add `url` for their website.
+// and set `logo` (e.g. "/assets/sponsors/onivo.png"); add `url` for their website
+// and `location` for their address (it links to Google Maps).
 // Set `plate` for a logo with its own white background, so it sits on a white
 // panel and still reads in dark mode.
-const officialSponsors: { name: string; logo?: string; url?: string; since: string; plate?: boolean }[] = [
-  { name: "Onivo Imprimerie", logo: "/assets/sponsors/onivo.png", since: "2026–2027" },
+const officialSponsors: { name: string; logo?: string; url?: string; location?: string; since: string; plate?: boolean }[] = [
+  { name: "Onivo Imprimerie", logo: "/assets/sponsors/onivo.png", url: "https://www.onivo.ma", location: "4ème étage, 28 Rue Jabal Oukaïmeden, Rabat 10000", since: "2026–2027" },
   { name: "Shop4Makers", logo: "/assets/sponsors/shop4makers.png", url: "https://shop4makers.com", since: "2026–2027", plate: true },
 ]
 const several = officialSponsors.length > 1
@@ -55,6 +56,7 @@ export default function Sponsors() {
                 : <SponsorMark name={s.name} logo={s.logo} plate={s.plate} />}
             </div>
             <p className="mx-auto mt-6 max-w-xl leading-7 text-muted-foreground">{s.name} is {several ? "an" : "the"} official sponsor of the IEEE Student Branch at Ecole Mohammadia d’Ingénieurs for the {s.since} season.</p>
+            {s.location && <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.location.replace(/^[^,]*étage,\s*/, ""))}`} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-start gap-2 text-sm leading-6 text-muted-foreground hover:text-primary"><MapPin size={16} className="mt-1 shrink-0 text-ieee-teal" /><span>{s.location}</span></a>}
             {s.url && <a href={s.url} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 font-display text-sm font-semibold text-primary hover:text-ieee-navy">Visit {s.name} <ArrowRight size={15} /></a>}
           </article>
         </MotionItem>
